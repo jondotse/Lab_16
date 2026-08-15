@@ -13,7 +13,7 @@ from datetime import datetime
 
 # Lists to store the dates and unemployment rates
 dates = []
-unemployment_rates = []
+unemployment = []
 
 try:
     with open("OHUR.csv", "r") as file:
@@ -38,3 +38,18 @@ try:
 
 except FileNotFoundError:
     print("OHUR.csv was not found.")
+
+# Create the graph
+plt.plot(dates, unemployment)
+
+plt.title("Ohio Unemployment (by Month): 1976 - 2022")
+plt.xlabel("Date")
+plt.ylabel("Unemp")
+
+plt.grid()
+plt.tight_layout()
+
+# Save the graph
+plt.savefig("ohio_unemployment.png")
+
+plt.show()
